@@ -123,6 +123,8 @@ struct Node
     Node* parent;
 };
 
+```cpp
+
 Each node stores:
 
 Its position in the grid
