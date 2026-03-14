@@ -110,7 +110,6 @@ Where:
 
 Each grid cell is represented using a **Node structure**.
 
-```cpp
 struct Node
 {
     int row;
