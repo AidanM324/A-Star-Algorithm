@@ -123,7 +123,7 @@ struct Node
     Node* parent;
 };
 
-```cpp
+
 
 Each node stores:
 
