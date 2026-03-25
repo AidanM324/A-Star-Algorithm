@@ -16,20 +16,28 @@ void printResult(std::string name, bool result)
 
 static void printGridWithMarkers(const Grid& grid, Node* start, Node* goal)
 {
+    // Define ANSI color codes
+    const char* RESET   = "\033[0m";
+    const char* RED     = "\033[31m"; // For walls
+    const char* GREEN   = "\033[32m"; // For the path
+    const char* CYAN    = "\033[36m"; // For start
+    const char* MAGENTA = "\033[35m"; // For end
+    const char* GRAY    = "\033[90m"; // For empty space
+
     for (size_t i = 0; i < grid.getRows(); ++i)
     {
         for (size_t j = 0; j < grid.getCols(); ++j)
         {
             if (i == start->row && j == start->col)
-                std::cout << "S ";
+                std::cout << CYAN << "S " << RESET;
             else if (i == goal->row && j == goal->col)
-                std::cout << "E ";
+                std::cout << MAGENTA << "E " << RESET;
             else if (grid.at(i, j) == 1)
-                std::cout << "# ";
+                std::cout << RED << "# " << RESET;
             else if (grid.at(i, j) == 2)
-                std::cout << "* ";
+                std::cout << GREEN << "* " << RESET;
             else
-                std::cout << ". ";
+                std::cout << GRAY << ". " << RESET;
         }
         std::cout << "\n";
     }
@@ -37,9 +45,9 @@ static void printGridWithMarkers(const Grid& grid, Node* start, Node* goal)
 
 void testSimplePath()
 {
-    Grid grid(5, 5);
+    Grid grid(20, 20); // Updated to 20x20
     Node* start = new Node(0, 0);
-    Node* goal = new Node(4, 4);
+    Node* goal = new Node(19, 19); // Target opposite corner
 
     bool result = astar(grid, start, goal);
     printResult("Simple Path", result);
@@ -53,13 +61,14 @@ void testSimplePath()
 
 void testBlockedPath()
 {
-    Grid grid(5, 5);
+    Grid grid(20, 20); // Updated to 20x20
 
-    for (int i = 0; i < 5; i++)
-        grid.at(2, i) = 1;
+    // Build a solid wall across the entire middle row
+    for (int i = 0; i < 20; i++)
+        grid.at(10, i) = 1;
 
     Node* start = new Node(0, 0);
-    Node* goal = new Node(4, 4);
+    Node* goal = new Node(19, 19);
 
     bool result = astar(grid, start, goal);
     printResult("Blocked Path", !result);
@@ -73,9 +82,9 @@ void testBlockedPath()
 
 void testStartEqualsGoal()
 {
-    Grid grid(5, 5);
-    Node* start = new Node(2, 2);
-    Node* goal = new Node(2, 2);
+    Grid grid(20, 20); // Updated to 20x20
+    Node* start = new Node(10, 10);
+    Node* goal = new Node(10, 10);
 
     bool result = astar(grid, start, goal);
     printResult("Start Equals Goal", result);

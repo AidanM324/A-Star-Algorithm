@@ -4,6 +4,7 @@ Aidan Malone
 */
 
 #include <iostream>
+#include <chrono> // Added for timing
 #include "Grid.h"
 #include "Node.h"
 #include "Astar.h"
@@ -25,26 +26,42 @@ int main()
 
     setupDemoGrid(grid, start, goal);
 
-    // call renamed function
+    // Call renamed function and measure time
+    auto startTime = std::chrono::high_resolution_clock::now();
+    
     astar(grid, start, goal);
+    
+    auto endTime = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double, std::milli> duration = endTime - startTime;
+
+    // Define ANSI color codes
+    const char* RESET   = "\033[0m";
+    const char* RED     = "\033[31m"; // For walls
+    const char* GREEN   = "\033[32m"; // For the path
+    const char* CYAN    = "\033[36m"; // For start
+    const char* MAGENTA = "\033[35m"; // For end
+    const char* GRAY    = "\033[90m"; // For empty space
 
     for (size_t i = 0; i < grid.getRows(); ++i)
     {
         for (size_t j = 0; j < grid.getCols(); ++j)
         {
             if (i == start->row && j == start->col)
-                std::cout << "S ";
+                std::cout << CYAN << "S " << RESET;
             else if (i == goal->row && j == goal->col)
-                std::cout << "E ";
+                std::cout << MAGENTA << "E " << RESET;
             else if (grid.at(i, j) == 1)
-                std::cout << "# ";
+                std::cout << RED << "# " << RESET;
             else if (grid.at(i, j) == 2)
-                std::cout << "* ";
+                std::cout << GREEN << "* " << RESET;
             else
-                std::cout << ". ";
+                std::cout << GRAY << ". " << RESET;
         }
         std::cout << "\n";
     }
+
+    // Print the time taken at the very bottom
+    std::cout << "\nPathfinding completed in: " << duration.count() << " ms\n";
 
     delete start;
     delete goal;
