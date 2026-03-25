@@ -5,27 +5,49 @@ Aidan Malone
 
 #include <iostream>
 #include "Grid.h"
+#include "Node.h"
+#include "Astar.h"
+#include "GridUtils.h"
 
-int main() {
+void runAllTests();
+
+int main()
+{
+    // Run tests first
+    runAllTests();
+
+    std::cout << "\n--- DEMO ---\n";
+
     Grid grid(20, 20);
 
-    // Creating some walls
-    grid.at(13, 1) = 1;
-    grid.at(13, 2) = 1;
-    grid.at(13, 3) = 1;
+    Node* start;
+    Node* goal;
 
-    grid.at(13, 13) = 1;
-    grid.at(13, 14) = 1;
-    grid.at(13, 15) = 1;
+    setupDemoGrid(grid, start, goal);
 
+    // call renamed function
+    astar(grid, start, goal);
 
-    grid.at(6, 5) = 1;
-    grid.at(6, 6) = 1;
+    for (size_t i = 0; i < grid.getRows(); ++i)
+    {
+        for (size_t j = 0; j < grid.getCols(); ++j)
+        {
+            if (i == start->row && j == start->col)
+                std::cout << "S ";
+            else if (i == goal->row && j == goal->col)
+                std::cout << "E ";
+            else if (grid.at(i, j) == 1)
+                std::cout << "# ";
+            else if (grid.at(i, j) == 2)
+                std::cout << "* ";
+            else
+                std::cout << ". ";
+        }
+        std::cout << "\n";
+    }
 
-    grid.at(6, 12) = 1;
-    grid.at(6, 13) = 1;
-
-    grid.print();
+    delete start;
+    delete goal;
 
     return 0;
 }
