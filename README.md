@@ -77,7 +77,7 @@ int heuristic(Node* a, Node* b)
 }
 
 This function calculates the Manhattan distance between two nodes. It is appropriate because movement in the grid is limited to four directions.
-
+```
 ---
 
 The Node structure is central to the algorithm:
