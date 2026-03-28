@@ -51,7 +51,7 @@ These demonstrate how the system evolved from a simple grid representation to a 
 
 The A* algorithm evaluates nodes using a cost function:
 
-f(n) = g(n) + h(n)
+**f(n) = g(n) + h(n)**
 
 
 Where:
@@ -135,7 +135,7 @@ Testing was carried out using several scenarios to validate correctness.
 | Blocked Path      | Grid where no path exists               |
 | Start Equals Goal | Edge case where no movement is required |
 
-Example Output
+**Example Output**
 
 The tests are executed before the main program runs, ensuring that the algorithm is functioning correctly before demonstrating the final output.
 
@@ -216,10 +216,14 @@ It also reinforced the importance of incremental development and testing.
 
 ## References
 Hart, Nilsson, Raphael (1968) – A Formal Basis for the Heuristic Determination of Minimum Cost Paths
+
 https://en.cppreference.com
+
+https://www.datacamp.com/tutorial/a-star-algorithm
+
 Module lecture materials
 
---
+---
 
 ## Use of AI Tools
 
