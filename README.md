@@ -215,13 +215,16 @@ It also reinforced the importance of incremental development and testing.
 ---
 
 ## References
+
 Hart, Nilsson, Raphael (1968) – A Formal Basis for the Heuristic Determination of Minimum Cost Paths
 
 https://en.cppreference.com
 
 https://www.datacamp.com/tutorial/a-star-algorithm
 
-Module lecture materials
+https://www.geeksforgeeks.org/dsa/a-search-algorithm/
+
+Lecture notes and materials provided by Michelle Lynch, Atlantic TU.
 
 ---
 
