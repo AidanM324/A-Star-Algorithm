@@ -75,13 +75,14 @@ int heuristic(Node* a, Node* b)
 {
     return abs(a->row - b->row) + abs(a->col - b->col);
 }
-
-This function calculates the Manhattan distance between two nodes. It is appropriate because movement in the grid is limited to four directions.
 ```
+This function calculates the Manhattan distance between two nodes. It is appropriate because movement in the grid is limited to four directions.
+
 ---
 
 The Node structure is central to the algorithm:
 
+```cpp
 struct Node
 {
     int row;
@@ -91,6 +92,7 @@ struct Node
     int fCost;
     Node* parent;
 };
+```
 
 Each node stores its position, cost values, and a pointer to its parent. The parent pointer allows the algorithm to reconstruct the final path once the goal is reached.
 
@@ -98,10 +100,12 @@ Each node stores its position, cost values, and a pointer to its parent. The par
 
 The core of the algorithm operates in a loop:
 
+```cpp
 while (!openList.empty())
 {
     Node* current = getLowestFCost(openList);
 }
+```
 
 The algorithm selects the most promising node (lowest cost), explores its neighbours, and continues until a solution is found.
 
@@ -109,11 +113,13 @@ The algorithm selects the most promising node (lowest cost), explores its neighb
 
 Path reconstruction is achieved by backtracking:
 
+```cpp
 while (trace != nullptr)
 {
     grid.at(trace->row, trace->col) = 2;
     trace = trace->parent;
 }
+```
 
 This marks the shortest path from the goal back to the start.
 
@@ -141,7 +147,9 @@ Several important design decisions were made during development.
 
 The grid is implemented using a 1D vector, with indexing handled using:
 
+```cpp
 index = row * cols + col
+```
 
 This approach improves memory efficiency and cache performance compared to a 2D array.
 
@@ -212,7 +220,7 @@ Module lecture materials
 
 --
 
-Use of AI Tools
+##Use of AI Tools
 
 AI tools, including ChatGPT and GitHub Copilot, were used as learning aids throughout the project.
 
