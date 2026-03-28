@@ -1,5 +1,3 @@
-# C++ProjectAM
-
 # A* Pathfinding Algorithm in Modern C++
 
 **Student:** Aidan Malone  
@@ -9,361 +7,219 @@
 
 ---
 
-# 1. Project Overview
+# Overview
 
-The aim of this project is to design and implement a **modern C++ console application** that demonstrates the **A\* pathfinding algorithm**.
+The aim of this project was to design and implement the **A\* pathfinding algorithm** using modern C++. The algorithm is used to determine the shortest path between two points within a grid-based environment containing obstacles.
 
-A* is a widely used algorithm for solving shortest path problems and is commonly used in:
+The system models a 2D grid where each cell represents either a walkable space, an obstacle, a start node, or a goal node. The program searches through this grid and determines an optimal route from the start to the goal, if one exists.
 
-- Robotics
-- Artificial Intelligence
-- Video games
-- Navigation systems
-
-The program represents an environment as a **grid-based map** containing:
-
-- A start node
-- A goal node
-- Obstacles or walls
-
-The algorithm searches the grid and determines the most efficient path between the start node and goal node using a **heuristic-based evaluation function**.
-
-The project focuses on:
-
-- Modern C++ programming practices
-- Object-oriented design
-- Modular code organisation
-- Use of the C++ Standard Library
-- Incremental development and debugging
+This project demonstrates both **algorithmic understanding** and **software engineering practices**, including modular design, use of the C++ Standard Library, and incremental development.
 
 ---
 
-# 2. Background – A* Algorithm
+# Features
 
-The **A\*** algorithm evaluates nodes using the following cost function:
+The system includes several key features that support both functionality and clarity:
+
+- A grid-based environment with obstacles  
+- Full implementation of the A* pathfinding algorithm  
+- Use of the Manhattan distance heuristic  
+- Modular structure separating grid, node, and algorithm logic  
+- Console-based visual output of the discovered path  
+- Built-in test cases to validate correctness  
+
+---
+
+# Demo
+
+The following screenshots illustrate the progression of the project:
+
+### Initial Grid Setup
+![Initial Grid](images/grid.png)
+
+### Intermediate Development Stage
+![Intermediate Output](images/intermediate.png)
+
+### Final A* Path Output
+![Final Output](images/final.png)
+
+These demonstrate how the system evolved from a simple grid representation to a fully functioning pathfinding solution.
+
+---
+
+# How It Works
+
+The A* algorithm evaluates nodes using a cost function:
 
 f(n) = g(n) + h(n)
 
 
 Where:
 
-| Variable | Meaning |
-|--------|--------|
-| g(n) | Distance from start node to current node |
-| h(n) | Estimated distance from current node to goal |
-| f(n) | Estimated total path cost |
+- **g(n)** represents the distance from the start node  
+- **h(n)** represents the estimated distance to the goal  
+- **f(n)** represents the total estimated cost  
 
-The algorithm selects the node with the **lowest f(n)** value and continues exploring until the goal is reached.
+The algorithm begins at the start node and repeatedly selects the node with the lowest cost from a list of candidates. It then explores neighbouring nodes and updates their costs accordingly. This process continues until the goal node is reached or no valid path exists.
 
----
-
-## Manhattan Distance Heuristic
-
-For this project the **Manhattan Distance heuristic** was used.
-
-
-h(n) = |x1 - x2| + |y1 - y2|
-
-
-This heuristic works well in grid environments where movement occurs only in four directions:
-
-- Up
-- Down
-- Left
-- Right
+Once the goal is reached, the algorithm reconstructs the path by following parent pointers from the goal back to the start.
 
 ---
 
-# 3. System Design
+# Code Highlights / Important Code Walkthrough
 
-## Grid Representation
+A key part of the implementation is the heuristic function:
 
-The environment is represented as a **2D grid**.
-
-Each cell may represent:
-
-- Walkable space
-- Obstacle
-- Start node
-- Goal node
-
-Example grid:
-
-S . . . #
-. # . . .
-. # . # .
-. . . # G
-
-
-Where:
-
-| Symbol | Meaning |
-|------|------|
-| S | Start node |
-| G | Goal node |
-| # | Obstacle |
-| . | Walkable cell |
-
----
-
-## Node Structure
-
-Each grid cell is represented using a **Node structure**.
-
-struct Node
-{
-    int row;
-    int col;
-
-    int gCost;
-    int hCost;
-    int fCost;
-
-    Node* parent;
-};
-
-
-
-Each node stores:
-
-Its position in the grid
-
-The cost from the start node
-
-The heuristic distance to the goal
-
-The total evaluation cost
-
-A pointer to its parent node
-
-The parent pointer allows the final path to be reconstructed once the goal is reached.
-
-# 4. Data Structures Used
-
-The implementation uses several components from the C++ Standard Library.
-
-| Data Structure        | Purpose                        |
-| --------------------- | ------------------------------ |
-| `std::vector`         | Store nodes and grid data      |
-| `std::priority_queue` | Select node with lowest cost   |
-| `std::algorithm`      | Searching and sorting          |
-| `std::abs()`          | Manhattan distance calculation |
-
-
-Using STL containers improves performance and code maintainability.
-
-# 5. Development Process
-
-The project was developed incrementally to allow testing and debugging at each stage.
-
-## Stage 1 – Grid Implementation
-
-The first step was implementing a grid system that represents the environment.
-
-This included:
-
-Creating a grid representation
-
-Defining walkable and blocked cells
-
-Printing the grid to the console
-
-This allowed early visualisation of the environment.
-
-## Stage 2 – Node and Heuristic Implementation
-
-A Node structure was created and a heuristic function implemented.
-
-**Example heuristic function:**
-
+```cpp
 int heuristic(Node* a, Node* b)
 {
     return abs(a->row - b->row) + abs(a->col - b->col);
 }
 
-This calculates the Manhattan distance between two nodes.
+This function calculates the Manhattan distance between two nodes. It is appropriate because movement in the grid is limited to four directions.
 
-## Stage 3 – Greedy Pathfinding Prototype
+---
 
-Before implementing the full A* algorithm, a Greedy Best-First Search prototype was created.
+The Node structure is central to the algorithm:
 
-This simplified algorithm allowed testing of:
-
-Node expansion
-
-Heuristic behaviour
-
-Grid traversal
-
-Although greedy search does not guarantee the optimal path, it helped validate the path exploration logic.
-
-## Stage 4 – Node List Management
-
-Helper functions were implemented to manage node lists.
-
-**Example function:**
-
-bool nodeInList(std::vector<Node*>& list, int row, int col)
+struct Node
 {
-    for (Node* n : list)
-    {
-        if (n->row == row && n->col == col)
-        {
-            return true;
-        }
-    }
+    int row;
+    int col;
+    int gCost;
+    int hCost;
+    int fCost;
+    Node* parent;
+};
 
-    return false;
+Each node stores its position, cost values, and a pointer to its parent. The parent pointer allows the algorithm to reconstruct the final path once the goal is reached.
+
+---
+
+The core of the algorithm operates in a loop:
+
+while (!openList.empty())
+{
+    Node* current = getLowestFCost(openList);
 }
 
-This function checks if a node already exists in a list and prevents duplicates.
+The algorithm selects the most promising node (lowest cost), explores its neighbours, and continues until a solution is found.
 
-##** Stage 5 – Path Reconstruction**
+---
 
-Once the goal node is reached, the shortest path is reconstructed by following the **parent pointers**.
+Path reconstruction is achieved by backtracking:
 
-Example concept:
+while (trace != nullptr)
+{
+    grid.at(trace->row, trace->col) = 2;
+    trace = trace->parent;
+}
 
-Goal -> Parent -> Parent -> Parent -> Start
+This marks the shortest path from the goal back to the start.
 
-The path is then reversed and displayed in the output grid.
+---
 
-# 6. Program Output
+##Testing
 
-Example output:
+Testing was carried out using several scenarios to validate correctness.
 
-Grid:
+| Test Case         | Description                             |
+| ----------------- | --------------------------------------- |
+| Simple Path       | Empty grid with a valid path            |
+| Blocked Path      | Grid where no path exists               |
+| Start Equals Goal | Edge case where no movement is required |
 
-S . . . #
-. # . . .
-. # . # .
-. . . # G
+Example Output
 
-Path Found:
+The tests are executed before the main program runs, ensuring that the algorithm is functioning correctly before demonstrating the final output.
 
-S * * * #
-. # . * .
-. # . # *
-. . . # G
+---
 
-The symbol * represents the path discovered by the algorithm.
+##Design Choices
 
-# **7. Testing and Validation**
+Several important design decisions were made during development.
 
-Several test cases were used to validate the algorithm.
+The grid is implemented using a 1D vector, with indexing handled using:
 
-| Test Case     | Description                             |
-| ------------- | --------------------------------------- |
-| Empty Grid    | Basic pathfinding validation            |
-| Obstacle Grid | Ensures path avoids obstacles           |
-| Blocked Path  | Algorithm correctly detects no solution |
-| Large Grid    | Tests algorithm scalability             |
+index = row * cols + col
 
+This approach improves memory efficiency and cache performance compared to a 2D array.
 
-These tests confirmed that the algorithm behaves correctly under different scenarios.
+---
 
-# **8. Design Decisions**
+The algorithm uses std::vector for managing open and closed lists. While not the most optimal choice for large-scale systems, it was selected for simplicity and readability, which is appropriate for an academic project.
 
-Several design decisions were made during development.
+---
 
-## Object-Oriented Structure
+The Manhattan distance heuristic was chosen because movement is restricted to four directions. This heuristic guarantees an optimal path and is computationally efficient.
 
-The program was divided into logical components such as:
+---
 
-Grid management
+The program is structured into separate components:
 
-Node representation
+Node (data structure)
+Grid (environment handling)
+A* algorithm (core logic)
+Tests (validation)
+Main (execution and output)
 
-Pathfinding logic
+This separation improves maintainability and clarity.
 
-This improves maintainability and readability.
+---
 
-## **Manhattan Distance**
+##Possible Future Work
 
-Manhattan distance was chosen because the grid restricts movement to four directions.
+There are several potential improvements that could extend the project:
 
-This heuristic is simple and computationally efficient.
+Support for diagonal movement
+Implementation of weighted nodes
+Graphical visualisation of the grid
+Use of priority queues for optimisation
+Larger and more complex test environments
 
-## **Incremental Development**
+---
 
-The algorithm was implemented gradually:
+#Reflections and Lessons Learned
+##Problems Encountered
 
-**1.**Grid representation
+During development, several challenges were encountered.
 
-**2.**Node structure
+One issue involved duplicate nodes being added to lists, which affected the correctness of the algorithm. This was resolved by implementing checks to ensure nodes were not reinserted.
 
-**3.**Heuristic calculation
+Another challenge was debugging the algorithm logic, particularly when tracking how nodes were explored. This was addressed by improving the structure of the code and using visual output for debugging.
 
-**4.**Greedy prototype
+Managing dynamic memory also required careful handling to avoid leaks and ensure proper cleanup.
 
-**5.**Full pathfinding logic
+---
 
-This approach simplified debugging and testing.
+##Learning Outcomes
 
-# **9. Project Management**
+This project provided valuable learning experiences in several areas:
 
-Development was organised across multiple lab sessions.
+Understanding and implementing the A* algorithm
+Using the C++ Standard Library effectively
+Debugging complex algorithmic behaviour
+Structuring code using modular design principles
 
-Typical workflow:
+It also reinforced the importance of incremental development and testing.
 
-**1.**Implement small feature
+---
 
-**2.**Test functionality
-
-**3.**Debug issues
-
-**4.**Demonstrate progress
-
-Example development timeline:
-
-| Week   | Progress                     |
-| ------ | ---------------------------- |
-| Week 1 | Grid implementation          |
-| Week 2 | Node structure and heuristic |
-| Week 3 | Greedy pathfinding prototype |
-| Week 4 | Node management functions    |
-| Week 5 | Testing and debugging        |
-
-# **10. Reflection**
-
-One of the main challenges in this project was understanding how nodes interact within the algorithm and how the heuristic influences node selection.
-
-Initial implementations produced issues where nodes were repeatedly inserted into lists, which caused incorrect behaviour. Implementing helper functions to check for duplicates solved this problem.
-
-Another challenge was organising the code into smaller modules instead of writing a single large program. Using modular design improved readability and maintainability.
-
-Through this project I improved my understanding of:
-
-Algorithm design
-
-C++ Standard Library usage
-
-Debugging complex program logic
-
-Structuring larger C++ programs
-
-If continuing the project further, I would implement graphical visualisation and support for diagonal movement.
-
-# **11. Use of AI Tools**
-
-AI tools were used as learning support during development.
-
-AI assistance included:
-
-Understanding the A* algorithm
-
-Explaining C++ syntax
-
-Debugging small sections of code
-
-All code was reviewed and adapted to ensure full understanding before being included in the project.
-
-# **12. References**
-
-Hart, P., Nilsson, N., Raphael, B. (1968).
-A Formal Basis for the Heuristic Determination of Minimum Cost Paths.
-
-C++ Reference Documentation
+##References
+Hart, Nilsson, Raphael (1968) – A Formal Basis for the Heuristic Determination of Minimum Cost Paths
 https://en.cppreference.com
+Module lecture materials
 
-Module lecture materials.
+--
+
+Use of AI Tools
+
+AI tools, including ChatGPT and GitHub Copilot, were used as learning aids throughout the project.
+
+They were used to:
+
+Clarify algorithm concepts
+Assist with debugging
+Provide explanations of code behaviour
+
+All generated content was reviewed, adapted, and fully understood before being included in the project.
