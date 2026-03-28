@@ -125,7 +125,7 @@ This marks the shortest path from the goal back to the start.
 
 ---
 
-##Testing
+## Testing
 
 Testing was carried out using several scenarios to validate correctness.
 
@@ -141,7 +141,7 @@ The tests are executed before the main program runs, ensuring that the algorithm
 
 ---
 
-##Design Choices
+## Design Choices
 
 Several important design decisions were made during development.
 
@@ -175,7 +175,7 @@ This separation improves maintainability and clarity.
 
 ---
 
-##Possible Future Work
+## Possible Future Work
 
 There are several potential improvements that could extend the project:
 
@@ -187,8 +187,9 @@ Larger and more complex test environments
 
 ---
 
-#Reflections and Lessons Learned
-##Problems Encountered
+# Reflections and Lessons Learned
+
+## Problems Encountered
 
 During development, several challenges were encountered.
 
@@ -200,7 +201,7 @@ Managing dynamic memory also required careful handling to avoid leaks and ensure
 
 ---
 
-##Learning Outcomes
+## Learning Outcomes
 
 This project provided valuable learning experiences in several areas:
 
@@ -213,18 +214,18 @@ It also reinforced the importance of incremental development and testing.
 
 ---
 
-##References
+## References
 Hart, Nilsson, Raphael (1968) – A Formal Basis for the Heuristic Determination of Minimum Cost Paths
 https://en.cppreference.com
 Module lecture materials
 
 --
 
-##Use of AI Tools
+## Use of AI Tools
 
 AI tools, including ChatGPT and GitHub Copilot, were used as learning aids throughout the project.
 
-They were used to:
+**They were used to:**
 
 Clarify algorithm concepts
 Assist with debugging
