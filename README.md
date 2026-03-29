@@ -35,10 +35,10 @@ The system includes several key features that support both functionality and cla
 The following screenshots illustrate the progression of the project:
 
 ### Initial Grid Setup
-![Initial Grid](images/grid.png)
+![Initial Grid](InitialGrid.png)
 
 ### Intermediate Development Stage
-![Intermediate Output](images/intermediate.png)
+![Intermediate Output](GreedyPath.png)
 
 ### Final A* Path Output
 ![Final Output](PathfindingDemo.png)
