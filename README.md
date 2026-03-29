@@ -41,7 +41,7 @@ The following screenshots illustrate the progression of the project:
 ![Intermediate Output](images/intermediate.png)
 
 ### Final A* Path Output
-![Final Output](images/final.png)
+![Final Output](PathfindingDemo.png)
 
 These demonstrate how the system evolved from a simple grid representation to a fully functioning pathfinding solution.
 
@@ -139,6 +139,11 @@ Testing was carried out using several scenarios to validate correctness.
 
 The tests are executed before the main program runs, ensuring that the algorithm is functioning correctly before demonstrating the final output.
 
+!(SimplePathTest.png)
+
+!(BlockedPath.png)
+
+!(EqualGoal.png)
 ---
 
 ## Design Choices
