@@ -38,14 +38,14 @@ The following screenshots illustrate the progression of the project:
 ![Initial Grid](InitialGrid.png)
 
 This image display the initial grid that I was aiming to develop,
-It contained a simple 10x10 grid with a start and end goal.
+It contains a simple 10x10 grid with a start and end goal.
 
 ### Intermediate Development Stage
 ![Intermediate Output](GreedyPath.png)
 
 This images displays the mid portion of my development,
 I began implementing a Greedy Path output first to create a base to create my A* algorithm,
-The Greedy Path algorithm filters down through each row checking if the grid is either 1 or 2 (2 being a wall),
+The Greedy Path algorithm filters down through each row checking if the grid is either 1 or 2 ( 2 being a wall ),
 If there is a wall it will then filter the column,
 Once is has reached the same row as the end Goal it filters each column until the end point is reached.
 
@@ -53,6 +53,9 @@ Once is has reached the same row as the end Goal it filters each column until th
 
 ### Final A* Path Output
 ![Final Output](PathfindingDemo.png)
+
+The final image incorperates my completed project.
+Showing a working A* Algorithm and the time it took to find the goal.
 
 These demonstrate how the system evolved from a simple grid representation to a fully functioning pathfinding solution.
 
