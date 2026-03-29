@@ -139,11 +139,12 @@ Testing was carried out using several scenarios to validate correctness.
 
 The tests are executed before the main program runs, ensuring that the algorithm is functioning correctly before demonstrating the final output.
 
-!(SimplePathTest.png)
+![Simple Path Test](SimplePathTest.png)
 
-!(BlockedPath.png)
+![Blocked Path Test](BlockedPath.png)
 
-!(EqualGoal.png)
+![Equal Goal Test](EqualGoal.png)
+
 ---
 
 ## Design Choices
